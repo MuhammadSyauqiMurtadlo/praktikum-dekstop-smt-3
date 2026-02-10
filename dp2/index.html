@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Praktek Pertamaku</title>
+  <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+  <link rel="icon" href="assets/img/icon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/libqr/qrcode-reader.min.css">
+  <script src="assets/js/plugin/webfont/webfont.min.js"></script>
+  <script>
+    WebFont.load( {
+      google: { "families": [ "Lato:300,400,700,900" ] },
+      custom: {
+        "families": [
+          "Flaticon", "Font Awesome 5 Solid", "Font Awesome 5 Regular",
+          "Font Awesome 5 Brands", "simple-line-icons" ],
+        urls: [ 'assets/css/fonts.min.css' ]
+      },
+      active: function () { sessionStorage.fonts = true; }
+    } );
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/atlantis.min.css">
+  <script src="assets/js/core/jquery.3.2.1.min.js"></script>
+  <script src="assets/js/core/popper.min.js"></script>
+  <script src="assets/js/core/bootstrap.min.js"></script>
+  <script src="assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+  <script src="assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
+  <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+  <script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+  <script src="assets/js/atlantis.min.js"></script>
+  <script src="assets/libqr/qrcode-reader.min.js"></script>
+  <script src="assets/js/qrcode.min.js"></script>
+  <script src="assets/js/plugin/datatables/datatables.min.js"></script>
+  <style>
+    .nav-primary .nav-item.active {
+      background-color: blue;
+      /* Ganti warna sesuai keinginan Anda */
+      color: white;
+      /* Ganti warna teks jika diperlukan */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper overlay-sidebar">
+    <div class="main-header">
+      <div class="logo-header" data-background-color="blue2">
+        <a href="index.html" class="logo">
+          <img src="assets/img/logo.svg" alt="navbar brand" class="navbar-brand">
+        </a>
+        <button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse"
+          data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"><i class="icon-menu"></i></span>
+        </button>
+        <button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+        <div class="nav-toggle">
+          <button class="btn btn-toggle sidenav-overlay-toggler" id="btnx"><i class="icon-menu"></i></button>
+        </div>
+      </div>
+      <nav class="navbar navbar-header navbar-expand-lg" data-background-color="blue2">
+        <div class="container-fluid">
+          <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+            <li class="nav-item dropdown hidden-caret">
+              <a class="nav-link" href="#" role="button" aria-expanded="false" onclick="window.location=''">
+                <i class="fa fa-undo"></i>
+              </a>
+            </li>
+            <li class="nav-item dropdown hidden-caret">
+              <a class="nav-link" href="#" role="button" aria-expanded="false" onclick="konten('scan.html', '#mnscan')">
+                <i class="fa fa-qrcode"></i>
+              </a>
+            </li>
+            <li class="nav-item dropdown hidden-caret">
+              <a class="nav-link dropdown-toggle" href="#" id="messageDropdown" role="button" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-envelope"></i>
+              </a>
+            </li>
+            <li class="nav-item dropdown hidden-caret">
+              <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#" aria-expanded="false">
+                <div class="avatar-sm">
+                  <img src="assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle">
+                </div>
+              </a>
+              <ul class="dropdown-menu dropdown-user animated fadeIn">
+                <div class="dropdown-user-scroll scrollbar-outer">
+                  <li>
+                    <div class="user-box">
+                      <div class="avatar-lg">
+                        <img src="assets/img/profile.jpg" alt="image profile" class="avatar-img rounded">
+                      </div>
+                      <div class="u-text">
+                        <h4>Hizrian</h4>
+                        <p class="text-muted">hello@example.com</p>
+                        <a href="profile.html" class="btn btn-xs btn-secondary btn-sm">View Profile</a>
+                      </div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#">Logout</a>
+                  </li>
+                </div>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+    </div>
+    <div class="sidebar sidebar-style-2">
+      <div class="sidebar-wrapper scrollbar scrollbar-inner">
+        <div class="sidebar-content">
+          <ul class="nav nav-primary">
+            <li class="nav-item mnsidebar active" id="mnberanda">
+              <a href="javascript:void(0)" onclick="konten('beranda.html','#mnberanda'); setActiveMenu(this);">
+                <i class="icon-layers"></i>
+                <p>Beranda</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mnform">
+              <a href="javascript:void(0)" onclick="konten('form.html','#mnform'); setActiveMenu(this);">
+                <i class="icon-note"></i>
+                <p>Form Hitung Hari</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active">
+              <a href="javascript:void(0)" onclick="konten('form_umur.html'); setActiveMenu(this);">
+                <i class="icon-note"></i>
+                <p>Form Hitung Umur</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mnabout">
+              <a href="javascript:void(0)" onclick="konten('about.html','#mnabout'); setActiveMenu(this);">
+                <i class="icon-tag"></i>
+                <p>Tentang</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mnevent">
+              <a href="javascript:void(0)" onclick="konten('event.html','#mnevent'); setActiveMenu(this);">
+                <i class="icon-energy"></i>
+                <p>Praktek Event</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mndata">
+              <a href="javascript:void(0)" onclick="konten('data.html', '#mndata'); setActiveMenu(this);">
+                <i class="icon-book-open"></i>
+                <p>Array Online</p>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mnscan">
+              <a href="javascript:void(0)" onclick="konten('scan.html', '#mnscan'); setActiveMenu(this);">
+                <i class="icon-frame"></i>
+                <p>QRCode Scanner</p>
+              </a>
+            </li>
+            <li class="nav-item dropdown hidden-caret active">
+              <a class="nav-link" href="javascript:void(0)" role="button" aria-expanded="false" data-target="#modalqr"
+                data-toggle="modal">
+                <i class="fa fa-qrcode"></i>
+              </a>
+            </li>
+            <li class="nav-item mnsidebar active" id="mndatalokal">
+              <a href="javascript:void(0)" onclick="konten('datalokal.html', '#mndatalokal'); setActiveMenu(this);">
+                <i class="icon-speech"></i>
+                <p>Data Lokal</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="main-panel">
+      <div class="modal fade" role="dialog" id="modalqr">
+        <div class="modal-dialog modal-lg" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">QRCode Generator</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label>Kata-Kata</label>
+                    <input type="text" class="form-control" id="txtkata" style="font-size: 20px;">
+                  </div>
+                </div>
+              </div>
+              <div id="hasilrq" style="width: 200; height: 200; margin-top: 15px; margin-left: 15px;"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" onclick="genqr()">Generate</button>
+              <button type="button" class="btn btn-secondary" onclick="resetqr()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content" id="blokkonten"></div>
+    </div>
+  </div>
+  <script>
+    // konten( "beranda.html", "#mnberanda" );
+    if ( localStorage.halakhir == "" || localStorage.halakhir == undefined )
+    {
+      localStorage.setItem( "halakhir", "beranda.html|#mnberanda" );
+      konten( "beranda.html", "#mnberanda" );
+    } else
+    {
+      let x = localStorage.halakhir;
+      let nilai = x.split( "|" );
+      konten( nilai[ 0 ], nilai[ 1 ] );
+    }
+    function konten ( namafile, namaid )
+    {
+      $( "#blokkonten" ).load( namafile );
+      $( ".mnsidebar" ).removeClass( "active" );
+      $( namaid ).addClass( "active" );
+      $( "#btnx" ).click();
+    }
+    konten( "beranda.html" );
+    function konten ( namafile )
+    {
+      $( "#blokkonten" ).load( namafile );
+    }
+    function HitungHari ()
+    {
+      let terjemahhari = [ "Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu" ];
+      let x = $( "#txttgllahir" ).val();
+      let tgllahir = new Date( x );
+      return terjemahhari[ tgllahir.getDay() ];
+    }
+    function HitungPasaran ()
+    {
+      let terjemahpasar = [ "Kliwon", "Legi", "Pahing", "Pon", "Wage" ];
+      let x = $( "#txttgllahir" ).val();
+      let tgllahir = new Date( x );
+      let y = "1900-01-01";
+      let tglawal = new Date( y );
+      let selisih = ( Date.parse( tgllahir.toGMTString() ) - Date.parse( tglawal.toGMTString() ) ) / ( 1000 * 60 * 60 * 24 );
+      let hasil = Math.floor( selisih + 2 ) % 5;
+      return terjemahpasar[ hasil ];
+    }
+    function tampil ()
+    {
+      let hari = HitungHari();
+      let pasaran = HitungPasaran();
+      let hasil = "Hari Kelahiran: " + hari + " " + pasaran;
+      $( "#blokhasil" ).html( hasil );
+    }
+    function kosong ()
+    {
+      $( "#txttgllahir" ).val( "" );
+      $( "#blokhasil" ).html( "Hari Kelahiran: ?????" );
+    }
+    function cobaevent ()
+    {
+      let nama = $( "#txtnama" ).val();
+      let jumlah = nama.length;
+      $( "#blokhasil" ).html( "Jumlah Karakter: " + jumlah );
+      if ( jumlah > 0 )
+      {
+        $( "#btnreset" ).attr( "hidden", false );
+      } else
+      {
+        $( "#btnreset" ).attr( "hidden", true );
+      }
+    }
+    function resetnama ()
+    {
+      $( "#txtnama" ).val( "" );
+      cobaevent();
+    }
+    function cobaevent2 ( x )
+    {
+      if ( x == "kursor" )
+      {
+        $( "#btnreset" ).removeClass( "btn-primary" );
+        $( "#btnreset" ).addClass( "btn-danger" );
+      } else
+      {
+        $( "#btnreset" ).removeClass( "btn-danger" );
+        $( "#btnreset" ).addClass( "btn-primary" );
+      }
+    }
+    // Fungsi untuk mengatur menu yang aktif
+    function setActiveMenu ( element )
+    {
+      var menuItems = document.querySelectorAll( '.nav-primary .nav-item' );
+
+      // Hapus kelas "active" dari semua item menu
+      menuItems.forEach( function ( item )
+      {
+        item.classList.remove( 'active' );
+      } );
+
+      // Tambahkan kelas "active" hanya ke item menu yang dipilih
+      element.parentElement.classList.add( 'active' );
+    }
+    // Ambil data produk
+    function ambildataproduk ()
+    {
+      let hasil = "";
+      let x;
+      for ( x in dataproduk )
+      {
+        let jd = dataproduk[ x ].nama;
+        let pm = dataproduk[ x ].kategori;
+        let th = dataproduk[ x ].harga;
+        let rt = dataproduk[ x ].produsen;
+        let sn = dataproduk[ x ].keterangan;
+        let cv = dataproduk[ x ].gambar;
+        hasil += "<img src='" + cv + "' data-nama='" + jd + "' data-kategori='" + pm + "' data-harga='" + th + "' data-produsen='" + rt + "' data-keterangan='" + sn + "' class='col-md-2' style='margin-bottom: 15px;' onclick='tampildetail(this)' >";
+      }
+      $( "#blokdata" ).html( hasil );
+    }
+    function tampildetail ( el )
+    {
+      let nm = $( el ).data( "nama" );
+      let kt = $( el ).data( "kategori" );
+      let hr = $( el ).data( "harga" );
+      let pr = $( el ).data( "produsen" );
+      let ktn = $( el ).data( "keterangan" );
+      $( "#blokdetail" ).html( "<p style='font-size: 20px;'><b>Nama Produk:</b><br>" + nm + "<p style='font-size: 20px;'><b>Kategori:</b><br>" + kt + "<p style='font-size: 20px;'><b>Harga:</b><br>" + hr + "<p style='font-size: 20px;'><b>Produsen:</b><br>" + pr + "<p style='font-size: 20px; tex-align: justify'><b>keterangan:</b><br>" + ktn );
+      $( "#modaldetail" ).modal( "show" );
+    }
+    function genqr ()
+    {
+      $( "#hasilrq" ).html( "" );
+      let kodeqr = new QRCode( document.getElementById( "hasilrq" ), {
+        width: 150,
+        height: 150
+      } );
+      let kata = $( "#txtkata" ).val();
+      kodeqr.makeCode( kata );
+    }
+    function resetqr ()
+    {
+      $( "#txtkata" ).val( "" );
+      $( "#hasilrq" ).html( "" );
+    }
+  </script>
+</body>
+
+</html>

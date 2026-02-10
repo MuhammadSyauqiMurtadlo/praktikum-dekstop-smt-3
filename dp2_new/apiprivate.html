@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-8 ml-auto mr-auto">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-head-row">
+                        <div class="card-title">Data Lokal</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="tbl-data2" class="display table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15%;">ID Karyawan</th>
+                                    <th style="width: 25%;">Nama Depan</th>
+                                    <th style="width: 25%;">Nama Belakang</th>
+                                    <th style="width: 35%;">Email</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    localStorage.halakhir = "apiprivate.html|#mnapiprivate";
+    tblapiprivate = $( "#tbl-data2" ).DataTable();
+    tampildata();
+    function tampildata ()
+    {
+        $.ajax( {
+            url: "https://saukimuhammad123.000webhostapp.com/data-api/api.php",
+            method: "POST",
+            cache: "false",
+            success: function ( y )
+            {
+                var x = atob( y );
+                var dtbesar = x.split( "##" );
+                if ( dtbesar.length != 0 )
+                {
+                    tblapiprivate.clear().draw();
+                    for ( z in dtbesar )
+                    {
+                        let dtkecil = dtbesar[ z ];
+                        let dt = dtkecil.split( "|" );
+                        let idkaryawan = dt[ 0 ];
+                        let namadepan = dt[ 1 ];
+                        let namabelakang = dt[ 2 ];
+                        let email = dt[ 3 ];
+                        tblapiprivate.row.add( [ idkaryawan, namadepan, namabelakang, email ] ).draw();
+                    }
+                } else
+                {
+                    tblapiprivate.clear().draw();
+                    swal( { title: "Info", text: "Data Kosong", icon: "info" } );
+                }
+            },
+            error: function ()
+            {
+                swal: ( { title: "Gagal", text: "API Tidak Terhubung", icon: "error" } )
+            }
+        } )
+    }
+</script>

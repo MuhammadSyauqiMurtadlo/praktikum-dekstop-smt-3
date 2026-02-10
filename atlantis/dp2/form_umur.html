@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="form-group">
+    <label>Isi Tanggal Lahir </label>
+    <input type="date" class="form-control" id="txttgllahir" style="font-size: 20px;">
+    <small class="form-text text-muted">Isi Sesuai Dengan Format yang Muncul</small>
+  </div>
+  <div class="form-group">
+    <label>Isi Tahun Lahir</label>
+    <input type="number" class="form-control" id="txthasil" style="font-size: 20px;">
+  </div>
+  <div class="form-group">
+    <button type="button" class="btn btn-primary" onclick="tampilkanUmur()">Tampilkan Umur</button>
+    <button type="button" class="btn btn-danger" onclick="kosong()">Reset</button>
+  </div>
+  <div class="form-group">
+    <p id="blokhasil" style="font-size: 20px;">Hari Kelahiran: ?????</p>
+    <p id="umur" style="font-size: 20px;">Umur : ?????</p>
+  </div>
+
+  <script>
+    function tampilkanUmur ()
+    {
+      var tanggalLahir = new Date( document.getElementById( "txttgllahir" ).value );
+      var tahunLahir = document.getElementById( "txthasil" ).value;
+      var sekarang = new Date();
+      var tahunSekarang = sekarang.getFullYear();
+      var tahunLahirValid = tahunSekarang - tahunLahir;
+      var umur = tahunSekarang - tanggalLahir.getFullYear();
+
+      document.getElementById( "blokhasil" ).innerText = "Hari Kelahiran: " + getDayOfWeek( tanggalLahir );
+      document.getElementById( "umur" ).innerText = "Umur: " + umur + " tahun, atau " + tahunLahirValid + " tahun jika menggunakan tahun " + tahunLahir;
+    }
+
+    function getDayOfWeek ( date )
+    {
+      var days = [ 'Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu' ];
+      return days[ date.getDay() ];
+    }
+
+    function kosong ()
+    {
+      document.getElementById( "txttgllahir" ).value = '';
+      document.getElementById( "txthasil" ).value = '';
+      document.getElementById( "blokhasil" ).innerText = "Hari Kelahiran: ?????";
+      document.getElementById( "umur" ).innerText = "Umur: ?????";
+    }
+
+  </script>
+
+</body>
+
+</html>
